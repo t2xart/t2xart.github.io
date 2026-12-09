@@ -1,0 +1,10 @@
+# Ignore local verification artifacts and intermediate review files
+.taste-skill/
+shots/
+diagrams/*.finalize*.json
+diagrams/*.browser-check.json
+.archify/**/candidate.json
+.archify/**/review-*/
+node_modules/
+.DS_Store
+Thumbs.db

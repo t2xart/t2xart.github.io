@@ -1,0 +1,68 @@
+{
+  "id": "gambutguard-node",
+  "name": "GambutGuard ESP32 Field Station",
+  "label": "GambutGuard ESP32 peatland fire and flood telemetry station with solar array, LoRa antenna, ultrasonic water sensor, and moisture probes",
+  "units": "m",
+  "angle": -28,
+  "turn": { "mode": "sway", "amp": 22, "period": 18 },
+  "click": "light",
+  "pool": { "at": [0.04, 0, 0.14], "r": 0.18 },
+  "colors": [
+    { "id": "sage", "name": "Peatland sage", "accent": "#9fc7b8" },
+    { "id": "amber", "name": "Signal amber", "accent": "#d99a4e" },
+    { "id": "cobalt", "name": "Sensor blue", "accent": "#5b9bd5" }
+  ],
+  "supports": ["three-quarter", "side", "front"],
+  "make": {
+    "variants": ["three-quarter", "side"],
+    "grounds": ["dark"],
+    "px": 1100
+  },
+  "materials": {
+    "shell": { "kind": "paint", "color": "#232a27", "finish": "satin" },
+    "chassis": { "kind": "alloy", "color": "#8c9691" },
+    "accent": { "kind": "paint", "color": "accent", "finish": "gloss" },
+    "solar": { "kind": "paint", "color": "#162536", "finish": "gloss" },
+    "rubber": { "kind": "rubber", "color": "#181a19" },
+    "brass": { "kind": "alloy", "color": "#c9a45c" },
+    "bulb": { "kind": "light", "color": "#a8ffd8" }
+  },
+  "parts": [
+    { "name": "sled base", "type": "box", "at": [0.0, 0.016, 0.0], "size": [0.54, 0.016, 0.22], "round": 0.008, "mat": "chassis" },
+    { "name": "foot fl", "type": "cylinder", "at": [-0.23, 0.006, 0.08], "r": 0.018, "h": 0.012, "round": 0.003, "mat": "rubber" },
+    { "name": "foot fr", "type": "cylinder", "at": [0.23, 0.006, 0.08], "r": 0.018, "h": 0.012, "round": 0.003, "mat": "rubber" },
+    { "name": "foot bl", "type": "cylinder", "at": [-0.23, 0.006, -0.08], "r": 0.018, "h": 0.012, "round": 0.003, "mat": "rubber" },
+    { "name": "foot br", "type": "cylinder", "at": [0.23, 0.006, -0.08], "r": 0.018, "h": 0.012, "round": 0.003, "mat": "rubber" },
+
+    { "name": "left riser", "type": "tube", "from": [-0.14, 0.024, 0], "to": [-0.14, 0.07, 0], "r": 0.016, "mat": "chassis" },
+    { "name": "esp32 enclosure", "type": "box", "at": [-0.14, 0.135, 0], "size": [0.16, 0.13, 0.16], "round": 0.012, "seams": [0.25], "mat": "shell" },
+    { "name": "front accent trim", "type": "box", "at": [-0.14, 0.135, 0.082], "size": [0.132, 0.102, 0.008], "round": 0.004, "mat": "accent" },
+    { "name": "front plate", "type": "box", "at": [-0.14, 0.135, 0.088], "size": [0.118, 0.088, 0.006], "round": 0.004, "mat": "shell" },
+    { "name": "telemetry led", "type": "sphere", "at": [-0.105, 0.155, 0.095], "r": 0.01, "mat": "bulb" },
+    { "name": "led bezel", "type": "torus", "at": [-0.105, 0.155, 0.092], "axis": "z", "R": 0.013, "r": 0.003, "mat": "chassis" },
+    { "name": "smoke louver", "type": "cylinder", "at": [-0.165, 0.125, 0.094], "axis": "z", "r": 0.024, "h": 0.012, "round": 0.003, "mat": "chassis" },
+    { "name": "smoke ring", "type": "torus", "at": [-0.165, 0.125, 0.10], "axis": "z", "R": 0.018, "r": 0.0035, "mat": "accent" },
+
+    { "name": "solar post", "type": "tube", "from": [-0.12, 0.2, 0], "to": [-0.12, 0.228, 0], "r": 0.01, "mat": "chassis" },
+    { "name": "solar frame", "type": "box", "at": [-0.11, 0.236, 0.01], "size": [0.18, 0.012, 0.16], "rot": [16, 0, 0], "round": 0.004, "mat": "chassis" },
+    { "name": "solar glass", "type": "panel", "at": [-0.11, 0.243, 0.012], "size": [0.164, 0.005, 0.144], "rot": [16, 0, 0], "mat": "solar" },
+
+    { "name": "antenna arm", "type": "tube", "from": [-0.22, 0.14, -0.05], "to": [-0.25, 0.14, -0.05], "r": 0.008, "mat": "chassis" },
+    { "name": "sma brass", "type": "cylinder", "at": [-0.25, 0.152, -0.05], "r": 0.009, "h": 0.016, "round": 0.002, "mat": "brass" },
+    { "name": "lora antenna", "type": "tube", "from": [-0.25, 0.16, -0.05], "to": [-0.25, 0.30, -0.05], "r": 0.006, "mat": "rubber" },
+    { "name": "antenna tip", "type": "sphere", "at": [-0.25, 0.303, -0.05], "r": 0.007, "mat": "accent" },
+
+    { "name": "cable conduit", "type": "path", "points": [[-0.06, 0.11, 0], [0.01, 0.055, 0.02], [0.09, 0.055, 0.015], [0.135, 0.095, 0]], "r": 0.007, "mat": "rubber" },
+
+    { "name": "sensor mast", "type": "tube", "from": [0.155, 0.024, 0], "to": [0.155, 0.15, 0], "r": 0.014, "mat": "chassis" },
+    { "name": "ultrasonic head", "type": "box", "at": [0.16, 0.175, 0.015], "size": [0.096, 0.054, 0.072], "round": 0.008, "mat": "shell" },
+    { "name": "ultrasonic bezel", "type": "box", "at": [0.16, 0.175, 0.052], "size": [0.084, 0.042, 0.006], "round": 0.004, "mat": "accent" },
+    { "name": "sonar eye left", "type": "cylinder", "at": [0.138, 0.175, 0.058], "axis": "z", "r": 0.014, "h": 0.012, "round": 0.003, "mat": "chassis" },
+    { "name": "sonar eye right", "type": "cylinder", "at": [0.182, 0.175, 0.058], "axis": "z", "r": 0.014, "h": 0.012, "round": 0.003, "mat": "chassis" },
+
+    { "name": "probe bracket", "type": "tube", "from": [0.155, 0.09, 0.02], "to": [0.21, 0.09, 0.055], "r": 0.006, "mat": "chassis" },
+    { "name": "probe collar", "type": "box", "at": [0.215, 0.088, 0.058], "size": [0.036, 0.024, 0.046], "round": 0.004, "mat": "accent" },
+    { "name": "moisture rod 1", "type": "tube", "from": [0.215, 0.076, 0.046], "to": [0.215, 0.026, 0.046], "r": 0.0038, "mat": "chassis" },
+    { "name": "moisture rod 2", "type": "tube", "from": [0.215, 0.076, 0.07], "to": [0.215, 0.026, 0.07], "r": 0.0038, "mat": "chassis" }
+  ]
+}

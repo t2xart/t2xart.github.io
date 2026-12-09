@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "82467789-e006-40a2-a411-c00cdff2cd89",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Semester 7\\t2xart.github.io\\.archify\\architecture-arya-systems-20261208-145000\\candidate.json",
+  "output": "D:\\Semester 7\\t2xart.github.io\\diagrams\\systems-architecture.html",
+  "specification": {
+    "sha256": "06a11211389e409bc038c3e915e2de57df543422fb614c5581f4ab1d4d584259",
+    "bytes": 5121
+  },
+  "artifact": {
+    "sha256": "a33d3494a2702268bf154a0e58e74883b4e53e4613be8a9e9828511f97bbf9c0",
+    "bytes": 946385
+  }
+}

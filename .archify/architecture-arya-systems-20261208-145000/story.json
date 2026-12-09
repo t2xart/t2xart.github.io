@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "story-choreography",
+  "title": "Arya Chova Pratama — Systems & AI Engineering Stack",
+  "preset": "classic",
+  "loop": true,
+  "views": [
+    {
+      "id": "systems",
+      "type": "architecture",
+      "input": "candidate.json"
+    }
+  ],
+  "steps": [
+    {
+      "view": "systems",
+      "title": "GambutGuard IoT Telemetry",
+      "body": "ESP32 peatland sensors publish moisture and smoke readings via MQTT to trigger early fire and flood warnings.",
+      "focus": ["esp32_nodes", "mqtt_broker", "gambut_alert"],
+      "trace": { "edges": ["esp_mqtt", "mqtt_gambut"], "action": "trace" }
+    },
+    {
+      "view": "systems",
+      "title": "Health ML & SHAP Research",
+      "body": "Cost-sensitive Random Forest and LightGBM pipelines model five chronic diseases from 11,933 NHANES records with SHAP explainability.",
+      "focus": ["nhanes_data", "ml_pipeline", "shap_pub", "tanya_arya"],
+      "trace": { "edges": ["nhanes_ml", "ml_shap", "ml_edu"], "action": "trace" }
+    },
+    {
+      "view": "systems",
+      "title": "MoriCut Dual-City WebGL2",
+      "body": "Client-side WebGL2 shaders, 384 px thermal dithering, and Socket.IO countdowns sync two cities with a 72h SQLite WAL vault.",
+      "focus": ["moricut_ui", "moricut_api", "moricut_db"],
+      "trace": { "edges": ["ui_api", "api_db"], "action": "trace" }
+    }
+  ]
+}

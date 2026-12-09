@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en" data-mode="dark" data-ground="sage" data-buttons="arrow" data-motion="live">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-kind" content="software">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#161c1a">
+<title>Arya Chova Pratama — ML, IoT &amp; WebGL Engineering</title>
+<meta name="description" content="Applied ML, ESP32 IoT, and WebGL2 portfolio featuring GambutGuard, Chronic-Disease ML, and MoriCut Photobooth by Arya Chova Pratama.">
+<meta property="og:title" content="Arya Chova Pratama — ML, IoT &amp; WebGL Engineering">
+<meta property="og:description" content="GambutGuard ESP32 peatland alerts, NHANES clinical machine learning, MoriCut WebGL2 photobooth, and Archify systems architecture.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://t2xart.github.io/">
+<meta property="og:image" content="https://t2xart.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arya Chova Pratama — ML, IoT &amp; WebGL Engineering">
+<meta name="twitter:description" content="GambutGuard ESP32 peatland telemetry, NHANES clinical ML, MoriCut WebGL2 photobooth, and Archify systems map.">
+<meta name="twitter:image" content="https://t2xart.github.io/share.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://t2xart.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<script>document.documentElement.classList.add('m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700)</script>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<script src="assets/backgrounds/backgrounds.js"></script>
+<style>
+  :root {
+    --p-bg: #161c1a; --p-surface: #1f2725; --p-ink: #e3e2da; --p-muted: #98a29c;
+    --p-accent: #9fc7b8; --p-accent-ink: #161c1a; --p-action: #9fc7b8; --p-action-ink: #161c1a;
+    --p-inv-bg: #1f2725; --p-inv-surface: #161c1a; --p-inv-ink: #e3e2da; --p-inv-muted: #98a29c;
+    --p-inv-accent: #9fc7b8; --p-inv-accent-ink: #161c1a; --p-inv-action: #9fc7b8; --p-inv-action-ink: #161c1a;
+    --font-display: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-text: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --display-weight: 500;
+    --display-tracking: -0.025em;
+    --display-tracking-xl: -0.04em;
+    --ly-scale: 1;
+  }
+
+  /* Hero 3D stage containment + full-box focus-visible ring (do not constrain print3d__still canvas dims) */
+  .hero--product .hero__stage { overflow: hidden; margin-bottom: var(--s-5); min-height: 0; }
+  .hero--product .hero__stage > [data-product] { inset: 0; height: 100%; max-height: 100%; }
+  #gambutguard-3d {
+    overflow: hidden;
+    height: 100%;
+    --print3d-ring: var(--action);
+    --print3d-ring-in: var(--bg);
+  }
+  #gambutguard-3d > .print3d__hit {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    z-index: 3;
+  }
+  #gambutguard-3d > .print3d__hit:focus-visible {
+    outline: 3px solid var(--action);
+    outline-offset: -5px;
+    box-shadow: inset 0 0 0 3px var(--action), inset 0 0 0 6px var(--bg);
+  }
+  @media (max-width: 1023px) {
+    .hero--product { --hgap: 24px; --hpadb: 28px; }
+    .hero--product .hero__head { row-gap: var(--s-3); }
+    .hero--product .hero__stage { margin-bottom: var(--s-4); }
+  }
+
+  /* Section panel heights matched to one-screen rhythm and balanced section gaps */
+  #projects .panel { --p-h: 440px; }
+  #work .panel { --p-h: 430px; }
+  #systems .panel { --p-h: 560px; }
+  #faq .panel { --p-h: 640px; }
+  #contact.footer { --padt: 64px; padding-top: 64px; }
+
+  /* Keep liquid-type crisp on one single line so #research fits in 1 screen */
+  #research .mo-lt__type { font-size: clamp(38px, 4.4vw, 68px); line-height: 1.06; }
+
+  /* Contrast tokens for pure-CSS sage mesh panels on dark page */
+  #systems .panel--sage,
+  #faq .panel--sage {
+    --ink: #1e251d;
+    --muted: #3d483b;
+    --card: #f2f5ef;
+    --bg: #cdd6c6;
+    --surface: #dce3d6;
+    --accent: #3d6336;
+    --accent-ink: #f7faf5;
+    --line: rgba(30, 37, 29, 0.14);
+    color: var(--ink);
+  }
+  #systems .dg-cap__l,
+  #systems .dg-cap__sub,
+  #faq .dg-cap__l,
+  #faq .dg-cap__sub { color: var(--ink); }
+
+  .ac-actions { margin-top: var(--s-5); }
+  .stack-tiles { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
+
+  /* Closing wordmark: never clip ascenders or exceed container width */
+  .footer .closing__cta.close--word .close__word {
+    font-size: clamp(44px, 11.2vw, 176px);
+    line-height: 1.02;
+    overflow: visible;
+    max-width: 100%;
+  }
+
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #projects { --h: 1; }
+    #work { --h: 1; }
+    #work .section-head { margin-bottom: var(--s-5); }
+    #work .grid { row-gap: var(--s-5); }
+    #work .grid > article.span-6 { grid-column: 1 / -1; }
+    #work .panel { --p-h: 242px; }
+    #systems { --h: 1; }
+    #systems .section-head { margin-bottom: var(--s-4); }
+    #systems .rows li { padding-block: var(--s-3); }
+    #systems .panel { --p-h: 300px; }
+    #research { --h: 1; }
+    #faq { --h: 1; }
+    #faq .panel { --p-h: 300px; }
+    #contact.footer { padding-block: 72px 76px; }
+    #contact > .wrap { align-content: space-between; row-gap: var(--s-5); }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) and (min-height: 1100px) {
+    #work .panel { --p-h: 320px; }
+    #systems .panel { --p-h: 380px; }
+    #faq .panel { --p-h: 430px; }
+    #contact.footer { padding-block: 64px 76px; }
+    #contact .closing__cta { padding-bottom: var(--s-6); }
+    #contact .closing__links { gap: var(--s-5); }
+  }
+  @media (max-width: 639px) {
+    .hero h1 { font-size: clamp(32px, 8.6vw, 38px); }
+    #projects .panel { --p-h: 300px; }
+    #work { --padt: 56px; --padb: 40px; }
+    #work .section-head { margin-bottom: var(--s-4); }
+    #work .grid { row-gap: var(--s-3); }
+    #work .panel { --p-h: 184px; }
+    #work .stage { --fade-h: 32px; }
+    #work .ui-pipe__steps > :nth-child(4) { display: none; }
+    #systems { --padt: 52px; --padb: 36px; }
+    #systems .section-head { margin-bottom: var(--s-3); }
+    #systems .section-head h2 + p { margin-top: var(--s-2); }
+    #systems .rows li { padding-block: 8px; gap: 2px; }
+    #systems .ac-actions { margin-top: var(--s-2); }
+    #systems .panel { --p-h: 220px; }
+    #faq { --padt: 52px; --padb: 36px; }
+    #faq .section-head { margin-bottom: var(--s-3); }
+    #faq .panel { --p-h: 200px; }
+    #faq .faq { gap: var(--s-2); }
+    #faq .faq__item { padding-top: var(--s-2); }
+    #faq .faq__item h3 { font-size: 16px; line-height: 22px; }
+    #contact.footer { --padt: 40px; --padb: 48px; padding-block: 40px 48px; }
+    #contact > .wrap { align-content: start; row-gap: var(--s-3); }
+    #contact .closing__cta { padding-bottom: var(--s-2); }
+    #contact .section-head--split { gap: var(--s-2); }
+    #contact .close__word { font-size: clamp(38px, 10.5vw, 52px); margin-top: var(--s-2); }
+    #contact .closing__links { padding-top: var(--s-2); gap: var(--s-2); }
+    #contact .closing__links .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: var(--s-2);
+      column-gap: var(--s-4);
+    }
+    #contact .closing__links .grid > .span-4 { grid-column: 1 / -1; gap: var(--s-1); }
+    #contact .closing__links .footer__col { grid-column: 1 / -1; }
+    #contact .footer__col h3 { margin-bottom: 2px; }
+    #contact .footer__col ul { display: flex; flex-wrap: wrap; flex-direction: row; gap: 0 var(--s-5); }
+    #contact .footer__legal { flex-direction: column; align-items: flex-start; gap: 4px; margin-top: var(--s-2); padding-top: var(--s-2); }
+    #contact .footer__legal-links { display: inline-flex; flex-wrap: wrap; gap: var(--s-3); }
+  }
+</style>
+</head>
+<body>
+<!-- type: software
+     palette: green-black-bone, type: plex, hero: product, nav: nav-mega, footer: footer-dark, close: close-word, rhythm: dark-band, buttons: arrow, mark: arc, effect: gradient-mesh, grounds: projects plain, architecture plain, research plain, stack plain, faq plain
+     moments: liquid-type (research) -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Arya Chova</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#projects">Projects <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Hardware and ML</p>
+              <a href="#work">GambutGuard &amp; MoriCut<span>ESP32 MQTT nodes and WebGL2 tests</span></a>
+              <a href="#systems">Specs &amp; integrations<span>Edge silicon to React photo studio</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Research and FAQ</p>
+              <a href="#research">2026 Research<span>Sistemasi paper, Kaggle, and AWS</span></a>
+              <a href="#faq">Questions &amp; privacy<span>Wokwi, NHANES, and privacy answers</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="diagrams/systems-architecture.html">
+              <div class="panel"><div class="stage stage--fade-br"><div class="at-corner fit" style="--fit-max:320px;--ax:20px;--ay:20px">
+                <div class="ui ui-panel ui-stat" data-ui="stat">
+                  <div class="ui-stat__head">
+                    <div class="ui-stat__top"><span class="ui-stat__label">NHANES cohort</span><span class="ui-stat__range">2021-2023</span></div>
+                    <div class="ui-stat__line"><span class="ui-stat__num">11,933</span><span class="ui-stat__sub">participants</span></div>
+                  </div>
+                </div>
+              </div></div></div>
+              <span class="t-card">Archify systems map</span>
+              <span class="t-small muted">Inspect all four architectures</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#work">Features</a></div>
+      <div class="nav__item"><a class="nav__link" href="#systems">Specs</a></div>
+      <div class="nav__item"><a class="nav__link" href="#research">Research</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#projects">See projects<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text hero__in">
+        <div class="hero__head">
+          <div>
+            <h1 id="hero-h">ML, IoT, and WebGL by Arya Chova</h1>
+            <p class="hero__lead">Arya Chova Pratama builds GambutGuard ESP32 nodes, NHANES clinical models, and MoriCut browser graphics in Jambi, Indonesia.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#projects">See projects<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="diagrams/systems-architecture.html">Open architecture</a>
+          </div>
+        </div>
+        <div class="hero__stage">
+          <div class="frame" id="gambutguard-3d" data-product="assets/objects/product-render/specs/gambutguard-node.json" data-product-place="stage" data-product-view="side" data-product-color="sage" data-product-mode="live"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects" style="--h: 1" aria-labelledby="proj-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="proj-h">Projects and products across ML, IoT, and WebGL. <span class="muted">From ESP32 nodes to browser shaders.</span></h2>
+      </div>
+      <div class="panel panel--flush" data-fx="gradient-mesh" data-fx-seed="14" data-fx-params='{"speed":0,"grainMotion":0,"calmY":0.95}' data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","accent":"#6c8e63"}'>
+        <div class="stage stage--fade-b">
+          <div class="at-corner to-edge fit" style="--fit-max:1060px;--ax:36px;--ax-sm:16px;--ay:32px;--ay-sm:16px">
+            <div class="ui ui-panel ui-win" data-ui="window" data-open="Live" data-work="Tested" data-done="Shipped">
+              <div class="ui-win__bar">
+                <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="ui-win__crumb">t2xart <i>/</i> <b>Projects Index</b></span>
+                <span class="ui-spacer"></span>
+                <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Filter builds</span><span class="ui-kbd">/</span></span>
+              </div>
+              <div class="ui-win__body">
+                <nav class="ui-win__side" aria-hidden="true">
+                  <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Systems<em>5</em></span>
+                  <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>IoT Edge<em>1</em></span>
+                  <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Clinical ML<em>2</em></span>
+                  <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Published<em>1</em></span>
+                  <span class="ui-win__label">Domains</span>
+                  <span class="ui-win__nav"><span class="ui-win__hash">#</span>esp32-mqtt</span>
+                  <span class="ui-win__nav"><span class="ui-win__hash">#</span>webgl2-react</span>
+                </nav>
+                <div class="ui-win__main">
+                  <div class="ui-win__cols" aria-hidden="true"><span>System</span><span>Scope</span><span>State</span><span>Year</span></div>
+                  <ul class="ui-win__rows">
+                    <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">GG</span><span class="ui-win__who">GambutGuard</span><span class="ui-win__sub">Peatland MQTT alerts</span><span class="ui-win__st is-you" data-st>Live</span><span class="ui-win__age">2026</span></li>
+                    <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">NH</span><span class="ui-win__who">NHANES ML</span><span class="ui-win__sub">5 chronic risk models</span><span class="ui-win__st is-done" data-st>11.9k</span><span class="ui-win__age">2026</span></li>
+                    <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">MC</span><span class="ui-win__who">MoriCut</span><span class="ui-win__sub">WebGL2 thermal booth</span><span class="ui-win__st is-done" data-st>Shipped</span><span class="ui-win__age">2026</span></li>
+                    <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">RF</span><span class="ui-win__who">Sistemasi</span><span class="ui-win__sub">Heart RF and SHAP</span><span class="ui-win__st is-done" data-st>Vol.15</span><span class="ui-win__age">2026</span></li>
+                    <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">TA</span><span class="ui-win__who">Tanya Arya</span><span class="ui-win__sub">Stickman AI lessons</span><span class="ui-win__st" data-st>Live</span><span class="ui-win__age">2026</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work" style="--h: 1" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-h">GambutGuard telemetry and MoriCut features</h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>GambutGuard MQTT telemetry features</h3>
+          <p>ESP32 environmental nodes stream readings to Wokwi and broker alerts.</p>
+          <div class="panel" data-fx="gradient-mesh" data-fx-seed="31" data-fx-params='{"speed":0,"grainMotion":0,"calmY":0.92}' data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","accent":"#6c8e63"}'>
+            <div class="stage"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:36px;--ay-sm:14px" data-ui-loop>
+              <div class="ui ui-panel ui-pipe" data-ui="pipeline-board">
+                <div class="ui-pipe__head">
+                  <svg class="ui-icon ui-pipe__branch" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.5" cy="3.5" r="1.5"/><circle cx="4.5" cy="12.5" r="1.5"/><circle cx="11.5" cy="5" r="1.5"/><path d="M4.5 5v6M11.5 6.5c0 2.6-2.2 3.6-5.6 4.6"/></svg>
+                  <span class="ui-pipe__repo">gambut</span><i class="ui-pipe__slash">/</i><code class="ui-pipe__ref">main</code>
+                  <span class="ui-pipe__run">#4784</span>
+                  <span class="ui-spacer"></span>
+                  <span class="ui-pipe__total"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8.5" r="5.5"/><path d="M8 5.5v3l2 1.25M6.5 1.75h3"/></svg><span data-pipe-total>1.2s</span></span>
+                  <span class="ui-chip ui-chip--ink ui-chip--live ui-pipe__chip" data-pipe-chip data-done="Active">Streaming</span>
+                </div>
+                <div class="ui-pipe__commit">
+                  <span class="ui-avatar" data-tone="4">AC</span>
+                  <span class="ui-pipe__msg">Publish node alerts</span>
+                  <code class="ui-pipe__sha">esp32s3</code>
+                  <button class="ui-btn ui-btn--ghost ui-btn--sm ui-pipe__btn" type="button" tabindex="-1" data-pipe-btn data-done="Sync">Sync</button>
+                </div>
+                <ol class="ui-pipe__steps">
+                  <li class="ui-pipe__step is-done" data-step="checkout"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img src="assets/icons/espressif.svg" alt="" width="14" height="14" loading="lazy"></span><span class="ui-pipe__nm">ESP32</span></span><code class="ui-pipe__cmd">readSensors()</code><span class="ui-pipe__time" data-time>18ms</span><span class="ui-pipe__bar"><i></i></span></li>
+                  <li class="ui-pipe__step is-done" data-step="install"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img src="assets/icons/arduino.svg" alt="" width="14" height="14" loading="lazy"></span><span class="ui-pipe__nm">Wokwi</span></span><code class="ui-pipe__cmd">simLoop()</code><span class="ui-pipe__time" data-time>42ms</span><span class="ui-pipe__bar"><i></i></span></li>
+                  <li class="ui-pipe__step is-run" data-step="test" style="--k:0.7"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img src="assets/icons/mqtt.svg" alt="" width="14" height="14" loading="lazy"></span><span class="ui-pipe__nm">MQTT</span></span><code class="ui-pipe__cmd">pub alert</code><span class="ui-pipe__time" data-time="95ms">Live</span><span class="ui-pipe__bar"><i></i></span></li>
+                  <li class="ui-pipe__step" data-step="build"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img src="assets/icons/python.svg" alt="" width="14" height="14" loading="lazy"></span><span class="ui-pipe__nm">Alert</span></span><code class="ui-pipe__cmd">threshold()</code><span class="ui-pipe__time" data-time="14ms">Queued</span><span class="ui-pipe__bar"><i></i></span></li>
+                </ol>
+              </div>
+            </div></div>
+          </div>
+        </article>
+
+        <article class="card card--row card--open span-6">
+          <h3>MoriCut test steps and WebGL2 suite</h3>
+          <p>WebGL2 shaders, 384 px thermal dithering, and SQLite sync pass CI tests.</p>
+          <div class="panel" data-fx="gradient-mesh" data-fx-seed="52" data-fx-params='{"speed":0,"grainMotion":0,"calmY":0.92}' data-fx-palette='{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}'>
+            <div class="stage"><div class="at-rise fit" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:36px;--ay-sm:14px">
+              <div class="ui ui-panel ui-term" data-ui="terminal-run">
+                <div class="ui-term__head">
+                  <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-term__title">moricut</span>
+                  <span class="ui-meta">pwsh</span>
+                  <span class="ui-spacer"></span>
+                  <span class="ui-chip ui-chip--plain ui-term__branch"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="3.5" r="1.5"/><circle cx="5" cy="12.5" r="1.5"/><circle cx="11" cy="5.5" r="1.5"/><path d="M5 5v6M11 7c0 2.6-6 1.8-6 4"/></svg>main</span>
+                </div>
+                <div class="ui-term__screen" data-term-screen>
+                  <div class="ui-term__track" data-term-track>
+                    <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/moricut</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>npm run verify</span></div>
+                    <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>6 of 6 files</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">media.test.ts</span><span class="ui-term__n">3 tests</span><span class="ui-term__t">77ms</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">api.test.ts</span><span class="ui-term__n">4 tests</span><span class="ui-term__t">440ms</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">booth.spec.ts</span><span class="ui-term__n">5 E2E</span><span class="ui-term__t">50.4s</span></div>
+                    <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Passed</b><span class="ui-term__dim">20 unit + 5 E2E</span></div>
+                  </div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="systems" style="--h: 1" aria-labelledby="sys-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="sys-h">Specs and integrations across domains</h2>
+            <p>Node telemetry, SHAP risk, and WebGL2 sync mapped in Archify.</p>
+          </div>
+          <ul class="rows">
+            <li><span class="rows__name">GambutGuard</span><p>ESP32 sensors publish MQTT fire and flood alerts.</p><span class="rows__value"><a class="link" href="https://wokwi.com/projects/478497192506008577" target="_blank" rel="noopener noreferrer">Wokwi</a></span></li>
+            <li><span class="rows__name">MoriCut Booth</span><p>WebGL2 LUTs, 384 px thermal dither, SQLite WAL.</p><span class="rows__value"><a class="link" href="https://github.com/t2xart/moricut-photobooth" target="_blank" rel="noopener noreferrer">GitHub</a></span></li>
+          </ul>
+          <div class="ac-actions">
+            <a class="link" href="diagrams/systems-architecture.html">Open Archify architecture</a>
+          </div>
+        </div>
+        <div class="span-6 start-7">
+          <div class="panel panel--sage">
+            <div class="dg" data-dg-still data-diagram><script type="application/json">{"layout":"ring","alt":"Systems architecture ring connecting ESP32, MQTT, SHAP, PyTorch, React WebGL2, and SQLite around an Archify core.","center":{"label":"Archify","icon":"ui:cpu"},"ring":[{"label":"ESP32","icon":"espressif"},{"label":"MQTT","icon":"mqtt"},{"label":"SHAP","icon":"python"},{"label":"PyTorch","icon":"pytorch"},{"label":"WebGL2","icon":"react"},{"label":"SQLite","icon":"sqlite"}]}</script></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="research" style="--h: 1" data-moment="liquid-type" data-moment-opts='{"strength":0.9}' aria-labelledby="res-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="res-h" class="mo-lt__type">2026 Research</h2>
+        <p class="measure">First-author paper in Sistemasi alongside Kaggle Learn tracks, AWS AI Academy graduation, and AI video lessons.</p>
+      </div>
+      <ul class="rows">
+        <li><span class="rows__name">Sistemasi, Vol. 15</span><p>Prediksi Penyakit Jantung Menggunakan Cost-Sensitive Random Forest dan SHAP (first author).</p><span class="rows__value">2026</span></li>
+        <li><span class="rows__name">Kaggle Learn</span><p>Seventeen completed courses across Python, Deep Learning, Computer Vision, and Time Series.</p><span class="rows__value">17 courses</span></li>
+        <li><span class="rows__name">AWS AI Academy</span><p>Graduate covering cloud ML pipelines and evaluation workflows.</p><span class="rows__value">2026</span></li>
+      </ul>
+      <div class="stack-tiles ic-dark" aria-label="Core technologies">
+        <span class="ic-tile ic-tile--40" title="Python"><img class="ic" src="assets/icons/python.svg" alt="Python" width="24" height="24" loading="lazy"></span>
+        <span class="ic-tile ic-tile--40" title="PyTorch"><img class="ic" src="assets/icons/pytorch.svg" alt="PyTorch" width="24" height="24" loading="lazy"></span>
+        <span class="ic-tile ic-tile--40" title="scikit-learn"><img class="ic ic-land" src="assets/icons/scikitlearn.svg" alt="scikit-learn" width="28" height="16" loading="lazy"></span>
+        <span class="ic-tile ic-tile--40" title="Espressif"><img class="ic" src="assets/icons/espressif.svg" alt="Espressif" width="24" height="24" loading="lazy"></span>
+        <span class="ic-tile ic-tile--40" title="MQTT"><img class="ic" src="assets/icons/mqtt.svg" alt="MQTT" width="24" height="24" loading="lazy"></span>
+        <span class="ic-tile ic-tile--40" title="React"><img class="ic" src="assets/icons/react.svg" alt="React" width="24" height="22" loading="lazy"></span>
+        <span class="ic-tile ic-tile--40" title="TypeScript"><img class="ic" src="assets/icons/typescript.svg" alt="TypeScript" width="24" height="24" loading="lazy"></span>
+        <span class="ic-tile ic-tile--40" title="AWS"><img class="ic ic-land" src="assets/icons/aws.svg" alt="AWS" width="28" height="17" loading="lazy"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="--h: 1" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-6">
+          <div class="section-head">
+            <h2 id="faq-h">Questions on Wokwi specs, NHANES 2021, and privacy</h2>
+          </div>
+          <div class="faq">
+            <div class="faq__item">
+              <h3>GambutGuard Wokwi hardware test specs</h3>
+              <p>Open the live <a class="link" href="https://wokwi.com/projects/478497192506008577" target="_blank" rel="noopener noreferrer">Wokwi simulation</a> to run the ESP32 and MQTT sensor loop directly in your browser.</p>
+            </div>
+            <div class="faq__item">
+              <h3>NHANES 2021-2023 clinical features</h3>
+              <p>Five chronic-disease risk models train on 11,933 NHANES participants with cost-sensitive forests and SHAP values.</p>
+            </div>
+            <div class="faq__item">
+              <h3>MoriCut privacy and storage terms</h3>
+              <p>WebGL2 shading and 384 px thermal dithering execute locally; shared room frames expire after 72 hours.</p>
+            </div>
+          </div>
+        </div>
+        <div class="span-6 start-7">
+          <div class="panel panel--sage">
+            <div class="dg" data-diagram><script type="application/json">{"layout":"hub","alt":"Systems hub connecting Python, PyTorch, Arduino, MQTT, React, and SQLite.","center":{"label":"Systems","icon":"ui:cpu"},"spokes":[{"label":"Python","icon":"python"},{"label":"PyTorch","icon":"pytorch"},{"label":"Arduino","icon":"arduino"},{"label":"MQTT","icon":"mqtt"},{"label":"React","icon":"react"},{"label":"SQLite","icon":"sqlite"}]}</script></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h">See projects</h2>
+          <p class="t-lead">Informatics Engineering at UNAMA, Kota Jambi, Indonesia.</p>
+        </div>
+        <a class="btn btn--primary" href="#projects">See projects<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Arya Chova</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Arya Chova</a>
+          <p class="footer__lede">Applied machine learning, embedded IoT, and WebGL engineering.</p>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Projects</h3>
+          <ul>
+            <li><a href="https://wokwi.com/projects/478497192506008577" target="_blank" rel="noopener noreferrer">GambutGuard</a></li>
+            <li><a href="https://github.com/t2xart/moricut-photobooth" target="_blank" rel="noopener noreferrer">MoriCut</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Systems</h3>
+          <ul>
+            <li><a href="diagrams/systems-architecture.html">Architecture</a></li>
+            <li><a href="#work">Features</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Research</h3>
+          <ul>
+            <li><a href="#research">Sistemasi 2026</a></li>
+            <li><a href="#research">Kaggle &amp; AWS</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="https://github.com/t2xart" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/arya-chova-pratama-970274215/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 t2xart</span>
+        <span class="footer__legal-links"><a href="privacy.html">Privacy</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="credits.html">Credits</a></span>
+        <div class="socials">
+          <a href="https://github.com/t2xart" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img class="ic ic-20 ic-ink" src="assets/icons/github.svg" alt="" width="20" height="20" loading="lazy"></a>
+          <a href="https://www.youtube.com/@TanyaAryaAI" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img class="ic ic-20 ic-land" src="assets/icons/youtube.svg" alt="" width="20" height="14" loading="lazy"></a>
+          <a href="https://www.kaggle.com/aryachovapratama" target="_blank" rel="noopener noreferrer" aria-label="Kaggle"><img class="ic ic-20 ic-wide" src="assets/icons/kaggle.svg" alt="" width="40" height="16" loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script type="module" src="assets/objects/product-render/auto.js"></script>
+</body>
+</html>
